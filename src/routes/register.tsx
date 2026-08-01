@@ -88,10 +88,9 @@ function RegisterPage() {
     setSubmitting(true);
     try {
       await submit({ data: payload });
-      void navigate({ to: "/register/thank-you" });
+      await navigate({ to: "/thank-you" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "সাবমিট ব্যর্থ হয়েছে। আবার চেষ্টা করো।");
-    } finally {
       setSubmitting(false);
     }
   };

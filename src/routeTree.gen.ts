@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RegisterRouteImport } from './routes/register'
-import { Route as RegisterThankYouRouteImport } from './routes/register.thank-you'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,39 +23,40 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterThankYouRoute = RegisterThankYouRouteImport.update({
+const ThankYouRoute = ThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
-  getParentRoute: () => RegisterRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/register/thank-you': typeof RegisterThankYouRoute
+  '/register': typeof RegisterRoute
+  '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/register/thank-you': typeof RegisterThankYouRoute
+  '/register': typeof RegisterRoute
+  '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/register/thank-you': typeof RegisterThankYouRoute
+  '/register': typeof RegisterRoute
+  '/thank-you': typeof ThankYouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/register' | '/register/thank-you'
+  fullPaths: '/' | '/register' | '/thank-you'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/register' | '/register/thank-you'
-  id: '__root__' | '/' | '/register' | '/register/thank-you'
+  to: '/' | '/register' | '/thank-you'
+  id: '__root__' | '/' | '/register' | '/thank-you'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  RegisterRoute: typeof RegisterRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
+  ThankYouRoute: typeof ThankYouRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -74,31 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register/thank-you': {
-      id: '/register/thank-you'
+    '/thank-you': {
+      id: '/thank-you'
       path: '/thank-you'
-      fullPath: '/register/thank-you'
-      preLoaderRoute: typeof RegisterThankYouRouteImport
-      parentRoute: typeof RegisterRoute
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface RegisterRouteChildren {
-  RegisterThankYouRoute: typeof RegisterThankYouRoute
-}
-
-const RegisterRouteChildren: RegisterRouteChildren = {
-  RegisterThankYouRoute: RegisterThankYouRoute,
-}
-
-const RegisterRouteWithChildren = RegisterRoute._addFileChildren(
-  RegisterRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  RegisterRoute: RegisterRouteWithChildren,
+  RegisterRoute: RegisterRoute,
+  ThankYouRoute: ThankYouRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

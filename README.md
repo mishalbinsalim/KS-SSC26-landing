@@ -35,4 +35,11 @@ GOOGLE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/.../exec
 
 ## Deploy
 
-Build output uses Nitro `node-server` by default (`vite.config.ts`). Change the Nitro `preset` if you deploy to Vercel, Netlify, or Cloudflare.
+Nitro auto-selects the host preset. For **Vercel**, `vercel.json` sets the framework to TanStack Start — do not set Output Directory to `dist`.
+
+```sh
+npm run build
+# Local Node preview still works via: npx vite preview
+```
+
+Add `GOOGLE_SHEETS_WEBHOOK_URL` in the Vercel project **Environment Variables**.

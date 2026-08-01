@@ -17,8 +17,8 @@ export default defineConfig({
       // Custom SSR entry: src/server.ts
       server: { entry: "server" },
     }),
-    // Change preset for your host: "node-server" | "vercel" | "netlify" | "cloudflare-module"
-    nitro({ preset: "node-server" }),
+    // Nitro picks the right preset on each host (vercel / node / etc.)
+    nitro(),
     viteReact(),
   ],
 });
